@@ -17,13 +17,13 @@ Inference Rules:
 The Refl rule:
 
 ----------------------
-IE |- e : A => e ^ A
+IE |- e : A => e › A
 
 The Next rule:
 
-IE |- e : A => e' v A 
+IE |- e : A => e' ‹ A 
 ---------------------------------
-IE |- e : A => Next e' v Later A
+IE |- e : A => Next e' ‹ Later A
 ```
 
 ***
