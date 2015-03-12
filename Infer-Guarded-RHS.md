@@ -14,16 +14,39 @@ grepeat' a rec n = StreamCons a n (laterApp rec (Next n))
 
 Inference Rules:
 ```
+Check: <| 
+Infer: |>
+
+Infer rule:
+
+IE |- e : A => e' |> B
+----------------------
+IE |- e : A => e' <| B
+
 The Refl rule:
 
 ----------------------
-IE |- e : A => e › A
+IE |- e : A => e |> A
 
 The Next rule:
 
-IE |- e : A => e' ‹ A 
+IE |- e : A => e' <| A 
 ---------------------------------
-IE |- e : A => Next e' ‹ Later A
+IE |- e : A => Next e' <| Later A
+
+The LambdaKappa rule:
+
+IE |- e : A => e' <| B
+----------------------------------
+IE |- e : A => LambdaKappa e' <| ForallKappa B
+
+The Apply rule:
+
+IE |- e : A => e' <| B
+----------------------------
+IE |- e : A => apply e' <| B
+
+
 ```
 
 ***
