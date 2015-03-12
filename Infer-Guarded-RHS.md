@@ -13,7 +13,17 @@ grepeat' a rec n = StreamCons a n (laterApp rec (Next n))
 
 
 Inference Rules:
+```
+The Refl rule:
 
+----------------------
+IE |- e : A => e ^ A
+
+The Next rule:
+
+IE |- e : A => e' v A 
+---------------------------------
+IE |- e : A => Next e' v Later A
+```
 
 ***
-
