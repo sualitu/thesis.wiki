@@ -16,6 +16,9 @@ Inference Rules:
 ```
 Check: <| 
 Infer: |>
+Mapsto: |->
+
+* means unsure
 
 Infer rule:
 
@@ -46,6 +49,19 @@ IE |- e : A => e' <| B
 ----------------------------
 IE |- e : A => apply e' <| B
 
+The phi rule:
+
+IE |- e =phi= e'      IE |- e' |>* A'
+------------------------------------
+IE |- e : A => e' |> A'
+
+The forall proj rule:
+
+IE |- f : (a : A) -> B   IE |- Pi(f) |-> (guarded_f, forall_f)   
+IE |- forall_f : (a' : ForallKappa A') -> ForallKappa B'
+IE |- x : A => y <| ForallKappa A'
+---------------------------------------------------------------
+IE |- f x : B[x/a] => forall_f y <| [y/a']
 
 ```
 
