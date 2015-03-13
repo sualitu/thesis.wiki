@@ -94,9 +94,9 @@ Note: Mangler måske IE |- A =phi= A' ?
 The Let rule*:
 
 IE |- e : A => e' <| A'       IE |- guarded_x : A'
-iota; Psi; phi, (x, guarded_x); Delta; Pi; Gamma, (x : A), (guarded_x : A') |- b : B[e/x] => b' <| B[e'/guarded_x]
+iota; Psi; phi, (x, guarded_x); Delta; Pi; Gamma, (x : A), (guarded_x : A') |- b : B[e/x] => b' <| B'[e'/guarded_x]
 --------------------------------------------------------------------------------------------------------------
-IE |- let x |-> e : A in b : B[e/x] => let guarded_x |-> e' : A' in b' : B[e'/guarded_x]
+IE |- let x |-> e : A in b : B[e/x] => let guarded_x |-> e' : A' in b' : B'[e'/guarded_x]
 
 ```
 
