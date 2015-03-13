@@ -18,8 +18,6 @@ Check: <|
 Infer: |>
 Mapsto: |->
 
-* means unsure
-
 Infer rule:
 
 IE |- e : A => e' |> B
@@ -51,7 +49,7 @@ IE |- e : A => apply e' <| B
 
 The phi rule:
 
-IE |- e =phi= e'      IE |- e' |>* A'
+IE |- e =phi= e'      IE |- e' |> A'
 ------------------------------------
       IE |- e : A => e' |> A'
 
