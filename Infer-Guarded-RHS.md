@@ -31,25 +31,25 @@ IE |- e : A => e |> A
 
 The Next rule:
 
-      IE |- e : A => e' <| A 
+      IE |- e : A => e' <| A' 
 ---------------------------------
-IE |- e : A => Next e' <| Later' A
+IE |- e : A => Next e' <| Later' A'
 
 The LambdaKappa rule:
 
      IE |- e : A => e' <| B
 ----------------------------------------------
-IE |- e : A => LambdaKappa e' <| ForallKappa B
+IE |- e : A => LambdaClock e' <| ForallClocks B
 
 The Apply rule:
 
   IE |- e : A => e' <| B
 ----------------------------
-IE |- e : A => apply e' <| B
+IE |- e : A => applyClock e' <| B
 
 The phi rule:
 
-IE |- e =phi= e'      IE |- e' |> A'
+IE |- e =phi= e'      IE |- e' : A'
 ------------------------------------
       IE |- e : A => e' |> A'
 
@@ -59,7 +59,7 @@ IE |- f : (a : A) -> B   IE |- Pi(f) |-> (guarded_f, forall_f)
    IE |- forall_f : (a' : ForallKappa A') -> ForallKappa B'
                IE |- x : A => y <| ForallKappa A'
 ---------------------------------------------------------------
-    IE |- f x : B[x/a] => forall_f y <| ForallKappa B'[y/a']
+    IE |- f x : B[x/a] => forall_f y |> ForallKappa B'[y/a']
 
 The guarded proj rule:
 
@@ -67,13 +67,13 @@ IE |- f : (a : A) -> B   IE |- Pi(f) |-> (guarded_f, forall_f)
             IE |- guarded_f : (a' : A') -> B'
             IE |- x : A => y <| ForallKappa A'
 ---------------------------------------------------------------
-        IE |- f x : B[x/a] => guarded_f y <| B'[y/a']
+        IE |- f x : B[x/a] => guarded_f y |> B'[y/a']
 
 The App rule:
 
-IE |- f : A -> B => g |> A' -> B'   IE |- x : A => y <| A'
+IE |- f : (x : A) -> B => g |> (y : A') -> B'   IE |- x : A => y <| A'
 ------------------------------------------------------------
-               IE |- f x : B => g y |> B'
+               IE |- f x : B[x/a] => g y |> B'[y/a']
 
 The Later App rule:
 
@@ -101,8 +101,8 @@ Note: I rapport skriver vi B i stedet for B'. Må være en fejl.
 The Rec rule:
 
       IE |- rec : Later' A
--------------------------------- e = iota
-IE |- e : A => rec |> Later' A'
+---------------------------------
+IE |- iota : A => rec |> Later' A'
 
 ```
 
